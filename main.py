@@ -2,7 +2,7 @@ import os,json,http.client as H
 N=['abcdefgh'[i%8]+str(i//8+1)for i in range(64)]
 D=(7,9,-7,-9)
 V={'b':1,'B':2,'w':-1,'W':-2}
-LIM=20000
+LIM=25000
 T={};KL=[[0,0]for _ in range(128)];HI={}
 ND=[0]
 class Ex(Exception):pass
@@ -76,7 +76,7 @@ def qs(B,s,a,b,pl):
  C=[]
  for i,x in enumerate(B):
   if x*s>0:C+=caps(B,i,s,[i])
- C.sort(key=lambda m:-osc(B,m,s,pl))
+ C.sort(key=lambda m:-osc(B,m,s,pl)) if len(C)>1 else C
  for m in C:
   c=do(B,m);v=-qs(B,-s,-b,-a,pl+1);un(B,c)
   if v>a:a=v
@@ -86,11 +86,11 @@ def sr(B,s,d,a,b,pl):
  ND[0]+=1
  if ND[0]>LIM:raise Ex
  if d<=0:return qs(B,s,a,b,pl)
- ky=(bytes(x+2 for x in B),s,d)
+ ky=(tuple(B),s,d)
  if ky in T:return T[ky][0]
  ms=gen(B,s)
  if not ms:return-99999+pl
- ms.sort(key=lambda m:-osc(B,m,s,pl))
+ ms.sort(key=lambda m:-osc(B,m,s,pl)) if len(ms)>1 else ms
  be=-10**9;bm=ms[0];co=0;a0=a;ok=0
  for m in ms:
   ab=a;c=do(B,m);v=-sr(B,-s,d-1,-b,-a,pl+1);un(B,c)
